@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121416">
+<title>Refmix · Reference map</title>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="refmix.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="library.css">
+</head>
+<body>
+<header>
+  <button class="brand" data-act="home" title="처음으로">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><path fill="#DE856A" d="M8.5 32.2c-2.5.3-4.3-1.3-4.8-3.6L.8 11.2C.3 8.6 1.7 6.8 4.4 6.2l17.8-3.7c2.5-.5 4.5.8 5 3.3l.5 2.2H14.8a6.3 6.3 0 0 0-6.3 6.3Z"/><path fill="#FFBF87" fill-rule="evenodd" d="M15 10h19c2.5 0 4.5 2 4.5 4.5v18c0 2.5-2 4.5-4.5 4.5H15a4.5 4.5 0 0 1-4.5-4.5v-18C10.5 12 12.5 10 15 10Zm9.5 3.7C23.3 20.1 21.1 22.3 14.7 23.5c6.4 1.2 8.6 3.4 9.8 9.8 1.2-6.4 3.4-8.6 9.8-9.8-6.4-1.2-8.6-3.4-9.8-9.8Z"/></svg>
+    Refmix <small id="total"></small>
+  </button>
+  <form id="search">
+    <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    <input type="search" id="q" placeholder="키워드 검색 후 Enter   예) 목재 계단" aria-label="키워드 검색 및 추가" aria-controls="panel" autocomplete="off">
+    <kbd>/</kbd>
+  </form>
+  <div class="actions">
+    <select id="language" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select>
+    <button data-act="add">＋ 사진 추가</button>
+    <button data-act="tray" class="outline" title="사진 두 장 나란히 비교">내 조합 <b id="count">0</b><span class="capacity">/2</span></button>
+    <button data-act="help" class="help" aria-label="사용법" title="사용법">?</button>
+    <div class="windowTools">
+      <button data-act="fullscreen" id="fullscreen" title="전체 화면 (F11)">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/>
+          <path d="M8 2V8H2M18 8H12V2M12 18V12H18M2 12H8V18"/>
+        </svg>
+        <span>전체 화면</span>
+      </button>
+      <button data-act="quit" id="quit" aria-label="앱 닫기" title="앱 닫기" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wide">
+  <section id="explore">
+    <nav aria-label="보기와 필터">
+      <div id="modes">
+        <button data-act="map"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="2.4"/><circle cx="2" cy="4" r="1.4"/><circle cx="13" cy="2" r="1.4"/><circle cx="12" cy="14" r="1.4"/><path d="M3 5 6 7M9 6 12 3M9 10 11 13"/></svg>관계도</button>
+        <button data-act="grid"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M0 0H6V6H0zM8 0H14V6H8zM0 8H6V14H0zM8 8H14V14H8z"/></svg>사진</button>
+      </div>
+      <button data-act="all" id="all">전체</button>
+      <div id="filters"></div>
+      <button hidden id="samples"></button>
+      <button data-act="detail" id="detailToggle" aria-controls="detail" aria-expanded="false">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="2" width="15" height="14" rx="2"/><path d="M11 2V16"/></svg>
+        <span>사진 정보</span>
+      </button>
+    </nav>
+    <div id="status">
+      <div id="selection" role="status"></div>
+      <div id="layoutState" role="status"></div>
+      <div id="suggestions" hidden></div>
+    </div>
+    <div id="surface">
+      <div id="panel" hidden></div>
+      <div id="graph" role="region"></div>
+      <div id="gallery" hidden></div>
+      <div id="zoom">
+        <button data-act="minus" aria-label="축소">−</button>
+        <button data-act="fit" id="fit" title="화면에 맞추기" aria-label="화면에 맞추기">100%</button>
+        <button data-act="plus" aria-label="확대">＋</button>
+        <button data-act="fit" id="fitView" title="화면에 맞추기" aria-label="화면에 맞추기"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/><circle cx="10" cy="10" r="2.5"/></svg></button>
+      </div>
+    </div>
+    <footer id="cross"></footer>
+  </section>
+  <aside id="detail" aria-label="사진 정보" hidden></aside>
+</main>
+<dialog id="modal"></dialog>
+<script src="language.js"></script>
+<script src="samples.js"></script>
+<script src="imports.js"></script>
+<script src="drive.js"></script>
+<script src="storage.js"></script>
+<script src="library.js"></script>
+<script src="network.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
