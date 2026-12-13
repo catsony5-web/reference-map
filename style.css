@@ -203,6 +203,10 @@ dialog::backdrop{background:#050608cf}
   #status{padding-inline:14px}#panel{inset-inline:9px;padding:13px}
 }
 @media(max-width:540px){
+  .atlasMap .atlasTopic{gap:4px;padding:0 6px}
+  #selection{gap:4px}
+  .ruleNote{font-size:11px}
+  .actions{min-width:0}
   #explore{height:78dvh;min-height:555px}
   #zoom{left:10px;bottom:6px}
   #status{font-size:12px;gap:4px}

@@ -67,10 +67,17 @@ window.designNetwork = function (container, onPick, onFind, onZoom, onTopic, onL
   }
 
   function place(topic, seed) {
-    const parts = sectors(topic.cards);
+    // Small phone screens need clear space on either side of the topic label.
+    const twoRows = width < 540 && scopedTopic && topic.cards.length <= 9;
+    const parts = twoRows ? [{items:topic.cards}] : sectors(topic.cards);
     const n = topic.cards.length + parts.filter(p => p.tag).length;
     // A golden-angle disk gives even spacing without simulation. Angular order keeps related images together.
     const points = Array.from({ length: n }, (_, i) => {
+      if (twoRows) {
+        const split = Math.ceil(n / 2), first = i < split;
+        const col = first ? i : i - split, columns = first ? split : n - split;
+        return {a:i, radius:1, x:width * (col + .5) / columns, y:height * (first ? .22 : .69)};
+      }
       const a = n <= 14 ? Math.PI * (2 * i / n - .5) + seed * .27 : i * 2.399963 + seed;
       const radius = n <= 14 ? .74 : Math.sqrt((i + .75) / n);
       const offset = radius * Math.sin(a);
@@ -123,7 +130,7 @@ window.designNetwork = function (container, onPick, onFind, onZoom, onTopic, onL
     for (let j = 0; j < rows; j++) {
       const cols = Math.round((j + 1) * n / rows) - Math.round(j * n / rows);
       const cw = w / cols, ch = h / rows;
-      const compact = ch < 155 && cw < 235;
+      const compact = cw < 235 && (ch < 155 || width < 540);
       for (let i = 0; i < cols; i++) {
         const x = 7 + cw * (i + .5 + (!compact && cols > 1 ? .042 * Math.sin(j * 4 + i * 1.9) : 0));
         const y = 8 + ch * (j + .5 + (compact ? -.213 : rows > 1 ? .069 * Math.sin(i * 3.5 + j * 2.2 + 1.3) : 0));
@@ -203,22 +210,22 @@ window.designNetwork = function (container, onPick, onFind, onZoom, onTopic, onL
       let w, h, font;
       if (p.r) {
         if (!manual && quota.get(topic) <= 0) return;
-        const cap = topic.cards.length <= 9 ? Math.min(158, .78 * topic.ry) :
+        const cap = topic.cards.length <= 9 ? Math.min(158, (width < 540 ? .54 : .78) * topic.ry) :
           scopedTopic ? clamp(size * .24, 80, 116) : 72;
         const base = clamp(size * .63, 24, Math.min(cap, p.clearance ?? Infinity));
         const side = Math.min(155, base * Math.pow(zoom, .55)) * (p.rank ? .84 : 1);
         w = side * [1, .84, 1.1, .94, .88][p.shape];
         h = side * [1.04, 1.17, .86, 1, 1.09][p.shape];
       } else {
-        font = p.cards ? clamp(size * .19 * Math.sqrt(zoom), 11, 15) : 12;
+        font = p.cards ? clamp(size * .19 * Math.sqrt(zoom), 11, width < 540 && topics.length > 1 && zoom <= 1 ? 11 : 15) : 12;
         ctx.font = '600 ' + font + 'px "Noto Sans KR","Malgun Gothic",sans-serif';
-        w = Math.min(p.cards ? clamp(p.rx * 1.9 * zoom, 80, 245) : 160,
+        w = Math.min(p.cards ? clamp(p.rx * 2.05 * zoom, 80, 245) : 160,
           ctx.measureText(p.text).width + (p.cards ? 46 + String(p.cards.length).length * 7 : 21));
         h = p.cards ? font + 19 : 26;
       }
       if (!manual && zoom === 1 && !dx && !dy && (u < w/2 + 2 || u > width - w/2 - 2 || v < h/2 + 2 || v > height - h/2 - 2)) return;
       const l = u - w/2 - 4, r = u + w/2 + 4, t = v - h/2 - 4, b = v + h/2 + 4;
-      if (!manual && l < 188 && b > height - 53) return;
+      if (!manual && l < (width < 540 ? 143 : 188) && b > height - (width < 540 ? 43 : 53)) return;
       const cells = [];
       for (let i = Math.floor(l/100); i <= Math.floor(r/100); i++) {
         for (let j = Math.floor(t/100); j <= Math.floor(b/100); j++) {
